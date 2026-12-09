@@ -1,25 +1,25 @@
-const SNOW_EMOJIS = ["❄", "✻", "✼", "✽", "✾", "❅", "❆"];
+const SNOW_EMOJIS = ["❄", "❅", "❆"];
 const container = document.getElementById("snow-container");
 
 function spawnSnowflake() {
-  const flake = document.createElement("div");
+  const flake = document.createElement("img");
+
+  flake.src = "snowflake.png";
   flake.className = "snowflake";
+
   flake.style.animationName = "snowFall, snowSway";
 
   // random size
   const sizes = ["sm", "md", "lg"];
   flake.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
 
-  // emoji content
-  flake.textContent = SNOW_EMOJIS[Math.floor(Math.random() * SNOW_EMOJIS.length)];
-
   // random horizontal start
   flake.style.left = Math.random() * window.innerWidth + "px";
 
   // random durations
-  const fall = 8 + Math.random() * 10; // 8–18s
-  const sway = 3.5 + Math.random() * 3.5; // 3.5–7s
-  const amp  = (Math.random() * 40 + 20) * (Math.random() < 0.5 ? -1 : 1);
+  const fall = 8 + Math.random() * 10;
+  const sway = 3.5 + Math.random() * 3.5;
+  const amp = (Math.random() * 40 + 20) * (Math.random() < 0.5 ? -1 : 1);
 
   flake.style.setProperty("--fall", fall + "s");
   flake.style.setProperty("--sway", sway + "s");
@@ -27,7 +27,6 @@ function spawnSnowflake() {
 
   container.appendChild(flake);
 
-  // cleanup
   setTimeout(() => flake.remove(), (fall + 0.2) * 1000);
 }
 
